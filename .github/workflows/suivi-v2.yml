@@ -1,0 +1,22 @@
+name: Suivi d'usage v2 - dispersion
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/suivi-v2.yml', '.github/workflows/suivi_v2.py']
+  workflow_dispatch:
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Passage en v2 (analyse de dispersion)
+        run: python3 .github/workflows/suivi_v2.py
+      - name: Commit et push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Rien a faire" || (git commit -m "Suivi d'usage v2 : ajout de l'analyse anonyme de dispersion des postes" && git push)
