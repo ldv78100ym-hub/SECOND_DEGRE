@@ -927,5 +927,28 @@ function drawSigns(data) {
     generateExercise();
 </script>
 
+<script>
+/* Suivi d'usage anonyme et invisible (compteurs publics CountAPI, aucune donnee personnelle, aucune inscription).
+   Incremente 15 compteurs : document, depot et global, chacun sur 5 periodes (total, annee, mois, semaine ISO, jour).
+   Page d'analyse : STATISTIQUES_GITHUB.html a la racine de SEPT2026-JUIN2027. Rien ne s'affiche sur la page. */
+(function(){
+  try{
+    var IDS=["h152","r24","GLOBAL"];
+    var B="ymc7k2x9";
+    var seen=B+"_v_"+IDS[0];
+    if(sessionStorage.getItem(seen))return;
+    sessionStorage.setItem(seen,"1");
+    var d=new Date();
+    var y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),j=String(d.getDate()).padStart(2,"0");
+    var t=new Date(Date.UTC(y,d.getMonth(),d.getDate()));
+    t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));
+    var ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+    var w=Math.ceil(((t-ys)/86400000+1)/7);
+    var P=["total",String(y),y+"-"+m,y+"-W"+String(w).padStart(2,"0"),y+"-"+m+"-"+j];
+    for(var a=0;a<3;a++)for(var b2=0;b2<5;b2++)
+      fetch("https://countapi.mileshilliard.com/api/v1/hit/"+B+"_"+IDS[a]+"_"+P[b2]).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
