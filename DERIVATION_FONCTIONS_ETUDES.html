@@ -2124,8 +2124,10 @@
         window.toggleLibraryDropdown = toggleLibraryDropdown;
     </script>
 <script>
-/* Suivi d'usage anonyme et invisible (compteurs publics CountAPI, aucune donnee personnelle, aucune inscription).
-   Incremente 15 compteurs : document, depot et global, chacun sur 5 periodes (total, annee, mois, semaine ISO, jour).
+/* Suivi d'usage anonyme et invisible v2 (compteurs publics CountAPI, aucune donnee personnelle, aucune inscription).
+   Incremente 15 compteurs d'usage : document, depot et global, chacun sur 5 periodes (total, annee, mois, semaine ISO, jour).
+   Ajoute 4 compteurs de dispersion : un identifiant aleatoire LOCAL (localStorage, jamais transmis) range anonymement
+   dans 1 panier parmi 64 (total, annee, mois, jour), pour estimer le nombre de postes distincts sans donnee personnelle.
    Page d'analyse : STATISTIQUES_GITHUB.html a la racine de SEPT2026-JUIN2027. Rien ne s'affiche sur la page. */
 (function(){
   try{
@@ -2141,8 +2143,23 @@
     var ys=new Date(Date.UTC(t.getUTCFullYear(),0,1));
     var w=Math.ceil(((t-ys)/86400000+1)/7);
     var P=["total",String(y),y+"-"+m,y+"-W"+String(w).padStart(2,"0"),y+"-"+m+"-"+j];
+    var U="https://countapi.mileshilliard.com/api/v1/hit/";
     for(var a=0;a<3;a++)for(var b2=0;b2<5;b2++)
-      fetch("https://countapi.mileshilliard.com/api/v1/hit/"+B+"_"+IDS[a]+"_"+P[b2]).catch(function(){});
+      fetch(U+B+"_"+IDS[a]+"_"+P[b2]).catch(function(){});
+    try{
+      var L=window.localStorage;
+      var did=L.getItem(B+"_did");
+      if(!did){
+        var h=function(){try{var o=new Uint8Array(1);crypto.getRandomValues(o);return String("0"+o[0].toString(16)).slice(-2);}catch(e){return String("0"+Math.floor(Math.random()*256).toString(16)).slice(-2);}};
+        did=h()+h();
+        L.setItem(B+"_did",did);
+      }
+      var bk="D"+String(parseInt(did.slice(0,2),16)%64).padStart(2,"0");
+      fetch(U+B+"_"+bk).catch(function(){});
+      fetch(U+B+"_"+bk+"_"+y).catch(function(){});
+      fetch(U+B+"_"+bk+"_"+y+"-"+m).catch(function(){});
+      fetch(U+B+"_"+bk+"_"+y+"-"+m+"-"+j).catch(function(){});
+    }catch(e){}
   }catch(e){}
 })();
 </script>
