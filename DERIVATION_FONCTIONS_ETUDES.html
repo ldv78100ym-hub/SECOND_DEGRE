@@ -2124,10 +2124,12 @@
         window.toggleLibraryDropdown = toggleLibraryDropdown;
     </script>
 <script>
-/* Suivi d'usage anonyme et invisible v3 (compteurs publics CountAPI, aucune donnee personnelle, aucune inscription).
+/* Suivi d'usage anonyme et invisible v4 (compteurs publics CountAPI, aucune donnee personnelle, aucune inscription).
    Incremente 15 compteurs d'usage : document, depot et global, chacun sur 5 periodes (total, annee, mois, semaine ISO, jour).
-   Ajoute 4 compteurs de dispersion : un identifiant aleatoire LOCAL (localStorage, jamais transmis) range anonymement
-   dans 1 panier parmi 64 (total, annee, mois, jour), pour estimer le nombre de postes distincts sans donnee personnelle.
+   Ajoute 6 compteurs de dispersion : un identifiant aleatoire LOCAL (localStorage, jamais transmis) range anonymement
+   dans 1 panier parmi 64 (total, annee, mois, jour) et, par document, le cumul et le jour du panier,
+   pour estimer le nombre de postes distincts et dater leurs visites par document, sans donnee personnelle.
+   v4 : 2 compteurs supplementaires par document et par panier (cumul, jour) pour dater les visites de chaque poste.
    v3 : exclusion du poste de l'auteur. Ouvrir une fois une page avec ?nocount (ou #nocount) installe un marqueur local
    qui desactive le comptage pour ce navigateur ; ?recompte le reactive. Effet futur uniquement, par navigateur.
    Page d'analyse : STATISTIQUES_GITHUB.html a la racine de SEPT2026-JUIN2027. Rien ne s'affiche sur la page. */
@@ -2182,6 +2184,8 @@
       fetch(U+B+"_"+bk+"_"+y).catch(function(){});
       fetch(U+B+"_"+bk+"_"+y+"-"+m).catch(function(){});
       fetch(U+B+"_"+bk+"_"+y+"-"+m+"-"+j).catch(function(){});
+      fetch(U+B+"_"+IDS[0]+"_"+bk).catch(function(){});
+      fetch(U+B+"_"+IDS[0]+"_"+bk+"_"+y+"-"+m+"-"+j).catch(function(){});
     }catch(e){}
   }catch(e){}
 })();
