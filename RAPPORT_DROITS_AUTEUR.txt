@@ -1,23 +1,12 @@
 RAPPORT DROITS D'AUTEUR v1
-Derniere execution : 2026-12-07 02:08 UTC
 Bandeau (c) 2026 Yann Merdy : usage educatif libre, commercialisation du code
 et du contenu interdite, textes de loi (CPI). Insertion automatique idempotente.
 
-Fichiers modifies cette execution : 5
-  + SECOND_DEGRE_EXERCICE_APPLICATION.html
-  + index2.html
-  + quest_1_canonical_to_developed.html
-  + quest_2_developed_to_canonical.html
-  + quest_3_equation_solving.html
+Fichiers modifies cette execution : 0
 
-Fichiers deja traites (marqueur present, rien a faire) : 14
+Fichiers deja traites (marqueur present, rien a faire) : 19
 
 Fichiers deja equipes d'un element droits d'auteur, completes par le
-bandeau complet (element d'origine conserve) : 5
-  ? SECOND_DEGRE_EXERCICE_APPLICATION.html
-  ? index2.html
-  ? quest_1_canonical_to_developed.html
-  ? quest_2_developed_to_canonical.html
-  ? quest_3_equation_solving.html
+bandeau complet (element d'origine conserve) : 0
 
 Erreurs : 0
