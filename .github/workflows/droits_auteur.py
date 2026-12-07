@@ -9,7 +9,7 @@ Bandeau « Droits d'auteur » v1 - ajout idempotent sur tous les fichiers HTML d
   contenu, textes de loi (Code de la propriete intellectuelle).
 - Les fichiers deja equipes d'un element « droits d'auteur » (marqueurs
   btnCopyright / showCopyright / « tous droits reserves ») ne sont pas modifies :
-  ils sont listes dans .github/workflows/rapport_droits_auteur.txt pour
+  ils sont listes dans RAPPORT_DROITS_AUTEUR.txt (racine du depot) pour
   completion manuelle.
 - Ne touche a rien d'autre (le snippet de suivi CountAPI est conserve tel quel).
 - Idempotent : relancer ne change rien (marqueur DROITS_AUTEUR v1).
@@ -20,7 +20,7 @@ import datetime
 
 MARK = "<!-- DROITS_AUTEUR"
 SKIP = ["btncopyright", "showcopyright", "droits réserv", "droits r&eacute;serv"]
-REPORT = os.path.join(".github", "workflows", "rapport_droits_auteur.txt")
+REPORT = "RAPPORT_DROITS_AUTEUR.txt"
 
 BLOCK = '''<!-- DROITS_AUTEUR v1 : bandeau de droits d'auteur - ne pas supprimer (insertion automatique idempotente) -->
 <style id="daStyle">
@@ -157,7 +157,7 @@ def main():
     lignes.append("Erreurs : " + str(len(erreurs)))
     for p in erreurs:
         lignes.append("  ! " + p)
-    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True) if os.path.dirname(REPORT) else None
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write("\n".join(lignes) + "\n")
     print("\n".join(lignes))
