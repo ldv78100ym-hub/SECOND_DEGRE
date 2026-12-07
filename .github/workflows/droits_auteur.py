@@ -138,8 +138,13 @@ def main():
                 erreurs.append(p + " (" + (detail or "?") + ")")
     # Rapport : contenu VOLONTAIREMENT sans horodatage (stable quand rien ne
     # change -> aucun commit quotidien inutile ; l'heure reste dans les logs).
+    # EXCEPTION (battement de coeur) : dans le depot principal, seul a contenir
+    # STATISTIQUES_GITHUB.html, la date du passage est inscrite -> 1 commit/jour
+    # qui prouve que la verification quotidienne a bien eu lieu.
     lignes = []
     lignes.append("RAPPORT DROITS D'AUTEUR v1")
+    if os.path.exists("STATISTIQUES_GITHUB.html"):
+        lignes.append("Dernier passage quotidien : " + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d") + " (horodatage de controle, depot principal)")
     lignes.append("Bandeau (c) 2026 Yann Merdy : usage educatif libre, commercialisation du code")
     lignes.append("et du contenu interdite, textes de loi (CPI). Insertion automatique idempotente.")
     lignes.append("")
