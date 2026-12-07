@@ -1,0 +1,31 @@
+RAPPORT DROITS D'AUTEUR v1
+Derniere execution : 2026-12-07 02:05 UTC
+Bandeau (c) 2026 Yann Merdy : usage educatif libre, commercialisation du code
+et du contenu interdite, textes de loi (CPI). Insertion automatique idempotente.
+
+Fichiers modifies cette execution : 14
+  + DERIVATION_FONCTIONS_ETUDES.html
+  + QUADRATIQUE.html
+  + QUADRATIQUE_EXERCICES_GUIDES.html
+  + fonction_carree.html
+  + index.html
+  + index1.html
+  + index_jeux.html
+  + COURS/index.html
+  + COURS/partie1.html
+  + COURS/partie2.html
+  + COURS/partie3.html
+  + COURS/partie4.html
+  + COURS/partie5.html
+  + COURS/partie6.html
+
+Fichiers deja traites (marqueur present, rien a faire) : 0
+
+Fichiers deja equipes d'un element droits d'auteur (a completer manuellement) : 5
+  ? SECOND_DEGRE_EXERCICE_APPLICATION.html
+  ? index2.html
+  ? quest_1_canonical_to_developed.html
+  ? quest_2_developed_to_canonical.html
+  ? quest_3_equation_solving.html
+
+Erreurs : 0
