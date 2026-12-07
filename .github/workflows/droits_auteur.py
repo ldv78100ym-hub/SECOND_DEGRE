@@ -136,10 +136,10 @@ def main():
                     equipes.append(p)
             elif statut == "erreur":
                 erreurs.append(p + " (" + (detail or "?") + ")")
-    # Rapport
+    # Rapport : contenu VOLONTAIREMENT sans horodatage (stable quand rien ne
+    # change -> aucun commit quotidien inutile ; l'heure reste dans les logs).
     lignes = []
     lignes.append("RAPPORT DROITS D'AUTEUR v1")
-    lignes.append("Derniere execution : " + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M") + " UTC")
     lignes.append("Bandeau (c) 2026 Yann Merdy : usage educatif libre, commercialisation du code")
     lignes.append("et du contenu interdite, textes de loi (CPI). Insertion automatique idempotente.")
     lignes.append("")

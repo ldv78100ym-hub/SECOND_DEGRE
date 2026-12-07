@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths: ['.github/workflows/droits-auteur.yml', '.github/workflows/droits_auteur.py']
   workflow_dispatch:
+  schedule:
+    # Verifie chaque jour que tous les HTML portent le bandeau et l'ajoute si besoin.
+    # UTC : 06:00 UTC = 07:00 Paris en hiver, 08:00 Paris en ete.
+    - cron: '0 6 * * *'
 
 jobs:
   patch:
