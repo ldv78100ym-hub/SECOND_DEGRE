@@ -8,9 +8,9 @@ Bandeau « Droits d'auteur » v1 - ajout idempotent sur tous les fichiers HTML d
   usage educatif libre, interdiction de toute commercialisation du code et du
   contenu, textes de loi (Code de la propriete intellectuelle).
 - Les fichiers deja equipes d'un element « droits d'auteur » (marqueurs
-  btnCopyright / showCopyright / « tous droits reserves ») ne sont pas modifies :
-  ils sont listes dans RAPPORT_DROITS_AUTEUR.txt (racine du depot) pour
-  completion manuelle.
+  btnCopyright / showCopyright / « tous droits reserves ») recoivent AUSSI le
+  bandeau complet (leur element d'origine est conserve) : ils sont listes dans
+  RAPPORT_DROITS_AUTEUR.txt (racine du depot).
 - Ne touche a rien d'autre (le snippet de suivi CountAPI est conserve tel quel).
 - Idempotent : relancer ne change rien (marqueur DROITS_AUTEUR v1).
 - Le bloc insere est en ASCII pur (entites HTML) : compatible tout encodage.
@@ -85,17 +85,16 @@ BLOCK = '''<!-- DROITS_AUTEUR v1 : bandeau de droits d'auteur - ne pas supprimer
 
 
 def process(path):
-    """Traite un fichier HTML. Retourne (statut, detail)."""
+    """Traite un fichier HTML. Retourne (statut, equip, detail)."""
     try:
         with open(path, "r", encoding="utf-8", errors="surrogateescape") as f:
             src = f.read()
     except OSError as e:
-        return ("erreur", str(e))
+        return ("erreur", False, str(e))
     if MARK in src:
-        return ("deja", None)
+        return ("deja", False, None)
     low = src.lower()
-    if any(m in low for m in SKIP):
-        return ("equip", None)
+    equip = any(m in low for m in SKIP)
     i = low.rfind("</body>")
     if i >= 0:
         new = src[:i] + BLOCK + "\n" + src[i:]
@@ -109,14 +108,14 @@ def process(path):
         with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
             f.write(new)
     except OSError as e:
-        return ("erreur", str(e))
-    return ("modif", None)
+        return ("erreur", equip, str(e))
+    return ("modif", equip, None)
 
 
 def main():
     if not os.path.isdir(".git"):
         print("AVERTISSEMENT : .git absent, execution quand meme.")
-    compteur = {"modif": 0, "deja": 0, "equip": 0, "erreur": 0}
+    compteur = {"modif": 0, "deja": 0, "erreur": 0}
     modifies, equipes, erreurs = [], [], []
     for root, dirs, files in os.walk("."):
         dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "__pycache__")]
@@ -129,12 +128,12 @@ def main():
             p = p.replace("\\", "/")
             if p.startswith("./"):
                 p = p[2:]
-            statut, detail = process(p)
+            statut, equip, detail = process(p)
             compteur[statut] = compteur.get(statut, 0) + 1
             if statut == "modif":
                 modifies.append(p)
-            elif statut == "equip":
-                equipes.append(p)
+                if equip:
+                    equipes.append(p)
             elif statut == "erreur":
                 erreurs.append(p + " (" + (detail or "?") + ")")
     # Rapport
@@ -150,7 +149,8 @@ def main():
     lignes.append("")
     lignes.append("Fichiers deja traites (marqueur present, rien a faire) : " + str(compteur["deja"]))
     lignes.append("")
-    lignes.append("Fichiers deja equipes d'un element droits d'auteur (a completer manuellement) : " + str(len(equipes)))
+    lignes.append("Fichiers deja equipes d'un element droits d'auteur, completes par le")
+    lignes.append("bandeau complet (element d'origine conserve) : " + str(len(equipes)))
     for p in equipes:
         lignes.append("  ? " + p)
     lignes.append("")
